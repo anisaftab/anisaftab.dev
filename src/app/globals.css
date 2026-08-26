@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme inline {
+  /* ─── Color Palette ─── */
+  /* Primary: Dark Moss — text, headings, strong elements */
+  --color-primary: #525333;
+  /* Secondary: Persian Orange — links, highlights, hover states */
+  --color-secondary: #CF8852;
+  /* Background: Platinum */
+  --color-bg: #E8E7E3;
+
+  /* Derived tokens */
+  --color-surface: #F0EFEC;
+  --color-border: #D4D3CF;
+  --color-text-primary: #525333;
+  --color-text-secondary: #7A7B5E;
+  --color-accent: #CF8852;
+  --color-accent-hover: #B87443;
+
+  /* ─── Fonts ─── */
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: white;
+}
