@@ -56,8 +56,19 @@ export default function ResumePage() {
       {/* Experience */}
       <Section title="Experience">
         <ExperienceItem
+          company="Cisco"
+          role="Software Engineer (Contractor)"
+          dates="Oct 2026 – Present"
+          stack="Ruby on Rails · TypeScript · React · Playwright · AWS · Azure"
+          bullets={[
+            "Created a team skill that ports Cypress tests to Playwright and recursively traverses pages to generate meaningful tests beyond the initial migration.",
+            "Embedded API design consistency checks into the end-to-end delivery workflow, automating report compilation and surfacing suggested fixes for developers to review and action.",
+          ]}
+        />
+        <ExperienceItem
           company="JPlug"
-          dates="Sept 2023 – Current"
+          role="Software Engineer"
+          dates="Sept 2023 – Oct 2026"
           stack="Go · Java (Spring Boot) · TypeScript · React · Docker · Kubernetes · Azure · Redis · MySQL · Kafka"
           bullets={[
             "Migrated Spring Boot services into optimized Go microservices, lowering infrastructure costs by 80%.",
@@ -81,7 +92,8 @@ export default function ResumePage() {
         />
         <ExperienceItem
           company="QuikHitch"
-          dates="Nov 2024 – Current"
+          role="Lead Software Engineer"
+          dates="Nov 2024 – Present"
           stack="TypeScript · Next.js · React · AWS (Amplify, EC2)"
           bullets={[
             "Led technical strategy and solution architecture for the QuikHitch platform.",
@@ -187,11 +199,13 @@ function SkillRow({ label, items }: { label: string; items: string }) {
 
 function ExperienceItem({
   company,
+  role,
   dates,
   stack,
   bullets,
 }: {
   company: string;
+  role?: string;
   dates: string;
   stack: string;
   bullets: string[];
@@ -202,6 +216,7 @@ function ExperienceItem({
         <h3 className="font-medium text-primary">{company}</h3>
         <span className="text-sm text-text-secondary">{dates}</span>
       </div>
+      {role && <p className="text-sm text-text-secondary italic mt-0.5">{role}</p>}
       <p className="font-mono text-xs text-text-secondary mt-0.5 mb-2">{stack}</p>
       <ul className="space-y-1">
         {bullets.map((b, i) => (

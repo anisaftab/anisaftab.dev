@@ -4,14 +4,14 @@ export default function Home() {
       {/* ─── Intro ─── */}
       <section id="intro" className="mb-20">
         <h1 className="font-serif text-4xl font-medium leading-tight tracking-tight mb-1">
-          Anis Aftab
+          Anisaftab Saiyed <span className="font-sans text-lg font-normal text-text-secondary">(Anis)</span>
         </h1>
         <p className="text-sm uppercase tracking-wide text-text-secondary mb-4">Full Stack Software Engineer</p>
         <p className="text-lg text-text-secondary leading-relaxed max-w-lg mb-4">
           Full-stack engineer building reliable, scalable systems at{" "}
           <a
             href="https://jplug.io"
-            className="text-accent underline underline-offset-2 decoration-accent/40 hover:decoration-accent transition-colors duration-150"
+            className="link-external"
           >
             JPlug.io
           </a>
@@ -29,30 +29,57 @@ export default function Home() {
         <h2 className="font-serif text-2xl font-medium mb-8">Technologies</h2>
         <div className="space-y-6">
           <TechCategory
-            label="Languages"
-            items={["Go", "Java", "Python", "TypeScript", "HTML", "CSS", "SQL"]}
+            label="Backend & Distributed Systems"
+            items={["Go", "Java", "Spring Boot", "Gin", "Kafka", "REST APIs", "OCPP"]}
           />
           <TechCategory
-            label="Backend & Frameworks"
-            items={["Spring Boot", "Gin", "Next.js", "React", "REST APIs", "Kafka", "OCPP"]}
+            label="Cloud & Infrastructure"
+            items={["Azure (ACR, AKS, AKV, AFD)", "AWS (EC2, Amplify, RDS)", "Docker", "Kubernetes"]}
           />
           <TechCategory
-            label="Databases"
-            items={["PostgreSQL", "MySQL", "SQLite", "Redis"]}
+            label="Full-Stack Product Development"
+            items={["TypeScript", "React", "Next.js", "Tailwind CSS", "HTML", "CSS"]}
           />
           <TechCategory
-            label="DevOps & Cloud"
-            items={[
-              "Docker",
-              "Kubernetes",
-              "GitHub Actions",
-              "Azure (ACR, AKS, AKV, AFD)",
-              "AWS (EC2, Amplify, RDS)",
-            ]}
+            label="Databases & Data"
+            items={["PostgreSQL", "MySQL", "SQLite", "Redis", "Python", "Pandas", "NumPy", "Scikit-Learn"]}
+          />
+          <TechCategory
+            label="DevOps & Deployment"
+            items={["GitHub Actions", "Docker", "Kubernetes", "CI/CD Pipelines", "Azure Key Vault"]}
           />
           <TechCategory
             label="Tools & Testing"
-            items={["Git", "JUnit", "Mockito", "ESLint", "OAuth", "Android Studio"]}
+            items={["Git", "JUnit", "Mockito", "ESLint", "OAuth"]}
+          />
+        </div>
+      </section>
+
+      {/* ─── Experience ─── */}
+      <section id="experience" className="mb-20">
+        <h2 className="font-serif text-2xl font-medium mb-8">Experience</h2>
+        <div className="space-y-8">
+          <ExperienceEntry
+            company="JPlug.io"
+            role="Software Engineer"
+            period="2023 – Present"
+            description="Full-stack engineering for an EV charging startup. Building scalable payment systems, multi-tenant apps, and cloud infrastructure."
+            highlights={[
+              "Migrated Spring Boot services to Go, cutting infra costs by 80%",
+              "Designed APIs handling 200K+ monthly requests",
+              "Delivered payment system supporting 397,000+ kWh of charging",
+            ]}
+          />
+          <ExperienceEntry
+            company="QuikHitch"
+            role="Lead Software Engineer"
+            period="2024 – Present"
+            description="Technical strategy and architecture for a logistics platform. Rebuilt the web presence and deployment pipeline from scratch."
+            highlights={[
+              "Rebuilt company website with Next.js and CI/CD automation",
+              "Resolved complex AWS Amplify and DNS issues",
+              "Defined system architecture and development roadmap",
+            ]}
           />
         </div>
       </section>
@@ -141,7 +168,7 @@ function ProjectCard({
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-accent underline underline-offset-2 decoration-accent/40 hover:decoration-accent transition-colors duration-150"
+            className="link-external text-sm text-accent-hover"
           >
             {link.label}
           </a>
@@ -161,12 +188,95 @@ function TechCategory({ label, items }: { label: string; items: string[] }) {
         {items.map((tech) => (
           <span
             key={tech}
-            className="font-mono text-sm text-primary bg-surface border border-border px-2.5 py-1 rounded"
+            className="font-mono text-sm text-primary bg-surface border border-border px-2.5 py-1 rounded inline-flex items-center gap-1.5"
           >
+            <TechIcon name={tech} />
             {tech}
           </span>
         ))}
       </div>
+    </div>
+  );
+}
+
+const ICON_MAP: Record<string, string> = {
+  "Go": "go",
+  "Java": "java",
+  "Spring Boot": "spring",
+  "Gin": "gin",
+  "Kafka": "kafka",
+  "REST APIs": "",
+  "OCPP": "",
+  "React": "react",
+  "TypeScript": "typescript",
+  "Next.js": "nextjs",
+  "Tailwind CSS": "tailwindcss",
+  "HTML": "html5",
+  "CSS": "css",
+  "PostgreSQL": "postgresql",
+  "MySQL": "mysql",
+  "SQLite": "sqlite",
+  "Redis": "redis",
+  "Python": "python",
+  "Pandas": "pandas",
+  "NumPy": "numpy",
+  "Scikit-Learn": "scikit-learn",
+  "Docker": "docker",
+  "Kubernetes": "kubernetes",
+  "Azure (ACR, AKS, AKV, AFD)": "azure",
+  "AWS (EC2, Amplify, RDS)": "aws",
+  "GitHub Actions": "github-actions",
+  "CI/CD Pipelines": "",
+  "Azure Key Vault": "azure",
+  "Git": "github-actions",
+  "JUnit": "junit",
+  "Mockito": "mockito",
+  "ESLint": "eslint",
+  "OAuth": "oauth",
+};
+
+function TechIcon({ name }: { name: string }) {
+  const file = ICON_MAP[name];
+  if (!file) return null;
+  return (
+    <img
+      src={`/icons/${file}.svg`}
+      alt=""
+      className="w-4 h-4"
+      aria-hidden="true"
+    />
+  );
+}
+
+function ExperienceEntry({
+  company,
+  role,
+  period,
+  description,
+  highlights,
+}: {
+  company: string;
+  role: string;
+  period: string;
+  description: string;
+  highlights: string[];
+}) {
+  return (
+    <div>
+      <div className="flex justify-between items-baseline flex-wrap gap-x-4">
+        <h3 className="font-medium text-primary">
+          {company} <span className="font-normal text-text-secondary">· {role}</span>
+        </h3>
+        <span className="text-sm text-text-secondary">{period}</span>
+      </div>
+      <p className="text-sm text-text-secondary leading-relaxed mt-1 mb-2">{description}</p>
+      <ul className="space-y-1">
+        {highlights.map((h, i) => (
+          <li key={i} className="text-sm text-text-primary pl-4 relative before:content-['•'] before:absolute before:left-0 before:text-text-secondary">
+            {h}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
