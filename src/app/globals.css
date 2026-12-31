@@ -1,22 +1,25 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
 @theme inline {
   /* ─── Color Palette ─── */
-  /* Primary: Dark Moss — text, headings, strong elements */
-  --color-primary: #525333;
-  /* Secondary: Persian Orange — links, highlights, hover states */
-  --color-secondary: #CF8852;
-  /* Background: Platinum */
-  --color-bg: #E8E7E3;
+  /* Primary: deep navy derived from the palette; the palette colors are too light for text */
+  --color-primary: #2A3F5A;
+  /* Secondary: Steel Blue, for fills and decorative highlights only (2.65:1 on bg, not for text) */
+  --color-secondary: #769FCD;
+  /* Background: Ice */
+  --color-bg: #F7FBFC;
 
   /* Derived tokens */
-  --color-surface: #F0EFEC;
-  --color-border: #D4D3CF;
-  --color-text-primary: #525333;
-  --color-text-secondary: #7A7B5E;
-  --color-accent: #CF8852;
-  --color-accent-hover: #B87443;
+  --color-surface: #D6E6F2;
+  --color-border: #B9D7EA;
+  --color-text-primary: #2A3F5A;
+  /* Muted text: 5.75:1 on bg, 4.7:1 on surface (WCAG AA) */
+  --color-text-secondary: #4F6580;
+  /* Accent: links and accent text. 5.19:1 on bg; use accent-hover for text on surface */
+  --color-accent: #3F6CA3;
+  /* Accent hover: 6.76:1 on bg, 5.52:1 on surface */
+  --color-accent-hover: #2F5A8F;
 
   /* ─── Fonts ─── */
   --font-serif: "Playfair Display", Georgia, serif;
@@ -30,7 +33,22 @@ body {
   font-family: var(--font-sans);
 }
 
+/* External/content links. In the components layer so utilities can override it,
+   e.g. add `text-accent-hover` for links on bg-surface (accent is only 4.24:1 there).
+   Hover/focus: text darkens to navy (8.41:1 on surface) and underline goes solid 2px,
+   so the state change doesn't rely on color alone. */
+@layer components {
+  .link-external {
+    @apply rounded-sm text-accent underline underline-offset-4 decoration-accent/40 transition-colors duration-150;
+    @apply hover:text-primary hover:decoration-accent hover:decoration-2;
+    @apply focus-visible:text-primary focus-visible:decoration-accent focus-visible:decoration-2;
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+  }
+}
+
 ::selection {
   background-color: var(--color-accent);
   color: white;
 }
+
+
