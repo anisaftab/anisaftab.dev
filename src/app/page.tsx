@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function Home() {
   return (
     <main className="mx-auto max-w-[720px] px-6 py-24">
@@ -239,11 +241,13 @@ function TechIcon({ name }: { name: string }) {
   const file = ICON_MAP[name];
   if (!file) return null;
   return (
-    <img
+    <Image
       src={`/icons/${file}.svg`}
       alt=""
+      width={16}
+      height={16}
       className="w-4 h-4"
-      aria-hidden="true"
+      aria-hidden={true}
     />
   );
 }
