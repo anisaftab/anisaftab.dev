@@ -1,12 +1,12 @@
 
 export default function ResumePage() {
   return (
-    <main className="mx-auto max-w-[760px] px-6 py-24">
+    <main className="mx-auto max-w-[760px] px-6 py-12 sm:py-24">
       {/* Header + Download */}
-      <div className="flex items-start justify-between mb-12">
+      <div className="flex flex-col sm:flex-row items-start justify-between gap-4 mb-12">
         <div>
-          <h1 className="font-serif text-4xl font-medium leading-tight tracking-tight mb-1">
-            Anis Aftab
+          <h1 className="font-serif text-3xl sm:text-4xl font-medium leading-tight tracking-tight mb-1">
+            Anisaftab Saiyed
           </h1>
           <p className="text-sm text-text-secondary">
             <a href="mailto:saiyed.anis0@gmail.com" className="text-accent hover:underline">
@@ -21,7 +21,7 @@ export default function ResumePage() {
         <a
           href="/resume.pdf"
           download
-          className="text-sm text-accent border border-accent px-3 py-1.5 rounded hover:bg-accent hover:text-white transition-colors duration-150 shrink-0"
+          className="text-sm text-accent border border-accent px-3 py-2 rounded hover:bg-accent hover:text-white transition-colors duration-150 shrink-0"
         >
           Download PDF
         </a>
@@ -216,7 +216,7 @@ function ExperienceItem({
         <span className="text-sm text-text-secondary">{dates}</span>
       </div>
       {role && <p className="text-sm text-text-secondary italic mt-0.5">{role}</p>}
-      <p className="font-mono text-xs text-text-secondary mt-0.5 mb-2">{stack}</p>
+      <p className="font-mono text-sm sm:text-xs text-text-secondary mt-0.5 mb-2">{stack}</p>
       <ul className="space-y-1">
         {bullets.map((b, i) => (
           <li key={i} className="text-sm text-text-primary leading-relaxed pl-4 relative before:content-['•'] before:absolute before:left-0 before:text-text-secondary">
@@ -245,7 +245,7 @@ function ProjectItem({
         <h3 className="font-medium text-primary">{title}</h3>
         <span className="text-sm text-text-secondary">{dates}</span>
       </div>
-      <p className="font-mono text-xs text-text-secondary mt-0.5 mb-2">{stack}</p>
+      <p className="font-mono text-sm sm:text-xs text-text-secondary mt-0.5 mb-2">{stack}</p>
       <ul className="space-y-1">
         {bullets.map((b, i) => (
           <li key={i} className="text-sm text-text-primary leading-relaxed pl-4 relative before:content-['•'] before:absolute before:left-0 before:text-text-secondary">

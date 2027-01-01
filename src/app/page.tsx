@@ -2,10 +2,10 @@ import Image from "next/image";
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-[720px] px-6 py-24">
+    <main className="mx-auto max-w-[720px] px-6 py-12 sm:py-24">
       {/* ─── Intro ─── */}
-      <section id="intro" className="mb-20">
-        <h1 className="font-serif text-4xl font-medium leading-tight tracking-tight mb-1">
+      <section id="intro" className="mb-14 sm:mb-20">
+        <h1 className="font-serif text-3xl sm:text-4xl font-medium leading-tight tracking-tight mb-1">
           Anisaftab Saiyed <span className="font-sans text-lg font-normal text-text-secondary">(Anis)</span>
         </h1>
         <p className="text-sm uppercase tracking-wide text-text-secondary mb-4">Full Stack Software Engineer</p>
@@ -18,7 +18,7 @@ export default function Home() {
       </section>
 
       {/* ─── Technologies ─── */}
-      <section id="experience" className="mb-20">
+      <section id="experience" className="mb-14 sm:mb-20">
         <h2 className="font-serif text-2xl font-medium mb-8">Experience</h2>
         <div className="space-y-8">
           <ExperienceEntry
@@ -57,7 +57,7 @@ export default function Home() {
       </section>
 
       {/* ─── Projects ─── */}
-      <section id="projects" className="mb-20">
+      <section id="projects" className="mb-14 sm:mb-20">
         <h2 className="font-serif text-2xl font-medium mb-8">Projects</h2>
         <div className="space-y-6">
           <ProjectCard
@@ -108,7 +108,7 @@ export default function Home() {
       </section>
 
       {/* ─── Technologies ─── */}
-      <section id="technologies" className="mb-20">
+      <section id="technologies" className="mb-14 sm:mb-20">
         <h2 className="font-serif text-2xl font-medium mb-8">Technologies</h2>
         <div className="space-y-6">
           <TechCategory
@@ -159,7 +159,7 @@ function ProjectCard({
       <p className="text-sm text-text-secondary leading-relaxed mb-3">{description}</p>
       <div className="flex flex-wrap gap-2 mb-3">
         {stack.map((tech) => (
-          <span key={tech} className="font-mono text-xs text-text-secondary">
+          <span key={tech} className="font-mono text-sm sm:text-xs text-text-secondary">
             {tech}
           </span>
         ))}
@@ -171,7 +171,7 @@ function ProjectCard({
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="link-external text-sm text-accent-hover"
+            className="link-external inline-block py-1 text-sm text-accent-hover"
           >
             {link.label}
           </a>
