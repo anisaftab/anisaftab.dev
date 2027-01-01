@@ -23,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Anis Aftab",
+  title: "Anisaftab Saiyed",
   description: "Developer portfolio and blog",
 };
 
