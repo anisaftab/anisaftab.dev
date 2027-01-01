@@ -226,16 +226,16 @@ const ICON_MAP: Record<string, string> = {
   "Scikit-Learn": "scikit-learn",
   "Docker": "docker",
   "Kubernetes": "kubernetes",
-  "Azure (ACR, AKS, AKV, AFD)": "azure",
-  "AWS (EC2, Amplify, RDS)": "aws",
+  "Azure (ACR, AKS, AKV, AFD)": "",
+  "AWS (EC2, Amplify, RDS)": "",
   "GitHub Actions": "github-actions",
   "CI/CD Pipelines": "",
-  "Azure Key Vault": "azure",
+  "Azure Key Vault": "",
   "Git": "github-actions",
   "JUnit": "junit",
-  "Mockito": "mockito",
+  "Mockito": "",
   "ESLint": "eslint",
-  "OAuth": "oauth",
+  "OAuth": "",
 };
 
 function TechIcon({ name }: { name: string }) {
