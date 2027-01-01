@@ -1,56 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# anisaftab.dev
 
-## Getting Started
+Personal portfolio site for Anisaftab Saiyed, live at [anisaftab.dev](https://anisaftab.dev).
 
-First, run the development server:
+Built with Next.js 16 (static export), React 19, TypeScript and Tailwind CSS v4.
+
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3002
+npm run lint
+npm run build   # static export to ./out
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deployment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the static export and publishes it to GitHub Pages. The custom domain is set in `CNAME`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project notes
 
-## Learn More
+- `docs/style-guide.md` is the design and color system reference.
+- `public/resume.pdf` is the file behind the "Download PDF" button on the resume page.
 
-To learn more about Next.js, take a look at the following resources:
+## Color palette
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Defined in `src/app/globals.css`. Contrast ratios and usage rules are in `docs/style-guide.md`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Role | Hex | Notes |
+|---|---|---|
+| Background (Ice) | `#F7FBFC` | Page background |
+| Surface | `#D6E6F2` | Cards and code blocks |
+| Border | `#B9D7EA` | Decorative borders and dividers |
+| Secondary (Steel Blue) | `#769FCD` | Fills and decoration only. Not for text (2.65:1 on the background) |
+| Text / Primary (Deep Navy) | `#2A3F5A` | Body text and headings |
+| Muted text | `#4F6580` | Secondary text |
+| Accent | `#3F6CA3` | Links and accent text |
+| Accent hover | `#2F5A8F` | Hover state. Also used for links on the surface color |
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-
-Color pallette: https://www.facebook.com/reel/1185912626978961/# 
-
-Seconday: Persian Orange: cf8852
-Background: Platinum: e8e7e3
-Primary: dark moss: 525333
-
-## Arabic Calligraphy Logo
-
-The Arabic calligraphy logo (`public/anisaftab-arabic-logo.svg`) was generated using [Arabic Calligraphy Studio](https://arabiccalligraphy.app/).
-
-- **Font:** Reem Kufi (Version 2.000)
-- **License:** SIL Open Font License 1.1
-- **License URL:** https://github.com/google/fonts/blob/main/ofl/reemkufi/OFL.txt
-- **Source:** https://github.com/google/fonts/tree/main/ofl/reemkufi
-
-See `arabiccalligraphy-license-summary.txt` for the full export license summary.
-
-
+Text and links meet WCAG AA (4.5:1).
