@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import LogoMark from "@/components/LogoMark";
+
 // Underline grows left to right on hover/keyboard focus; drawn with ::after so layout doesn't shift.
 const navLinkClass =
   "relative text-sm text-text-secondary hover:text-accent focus-visible:text-accent transition-colors duration-300 " +
@@ -14,9 +16,12 @@ export default function Header() {
         {/* Placeholder text logo; h-18 keeps the header the same height as the old image logo */}
         <Link
           href="/"
-          className="h-18 flex items-center font-serif text-xl font-medium text-text-primary hover:text-accent transition-colors duration-150"
+          className="h-18 flex items-center gap-2 hover:text-accent transition-colors duration-150 group"
         >
-          Anis
+          <LogoMark size={22} className="text-text-primary group-hover:text-accent transition-colors duration-150" />
+          <span className="font-serif text-xl font-medium text-text-primary group-hover:text-accent transition-colors duration-150">
+            Anis
+          </span>
         </Link>
         <nav className="flex gap-6">
           <Link href="/" className={navLinkClass}>

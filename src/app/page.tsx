@@ -10,61 +10,31 @@ export default function Home() {
         </h1>
         <p className="text-sm uppercase tracking-wide text-text-secondary mb-4">Full Stack Software Engineer</p>
         <p className="text-lg text-text-secondary leading-relaxed max-w-lg mb-4">
-          Full-stack engineer building reliable, scalable systems at{" "}
-          <a
-            href="https://jplug.io"
-            className="link-external"
-          >
-            JPlug.io
-          </a>
-          , an EV charging startup.
+          Full-stack engineer building reliable, scalable systems - from early-stage startups to enterprises like Cisco.
         </p>
         <p className="text-base text-text-secondary leading-relaxed max-w-lg">
-          From refactoring APIs and optimizing databases to deploying Kubernetes
-          clusters on Azure — I think like a systems engineer, not just a coder.
-          Clean code, meaningful documentation, one problem at a time.
+          From refactoring APIs and optimizing databases to managing systems on Azure and AWS - I think like a systems engineer. I have experience across frontend, backend, and DevOps, with AI assistance across the entire SDLC.
         </p>
       </section>
 
       {/* ─── Technologies ─── */}
-      <section id="technologies" className="mb-20">
-        <h2 className="font-serif text-2xl font-medium mb-8">Technologies</h2>
-        <div className="space-y-6">
-          <TechCategory
-            label="Backend & Distributed Systems"
-            items={["Go", "Java", "Spring Boot", "Gin", "Kafka", "REST APIs", "OCPP"]}
-          />
-          <TechCategory
-            label="Cloud & Infrastructure"
-            items={["Azure (ACR, AKS, AKV, AFD)", "AWS (EC2, Amplify, RDS)", "Docker", "Kubernetes"]}
-          />
-          <TechCategory
-            label="Full-Stack Product Development"
-            items={["TypeScript", "React", "Next.js", "Tailwind CSS", "HTML", "CSS"]}
-          />
-          <TechCategory
-            label="Databases & Data"
-            items={["PostgreSQL", "MySQL", "SQLite", "Redis", "Python", "Pandas", "NumPy", "Scikit-Learn"]}
-          />
-          <TechCategory
-            label="DevOps & Deployment"
-            items={["GitHub Actions", "Docker", "Kubernetes", "CI/CD Pipelines", "Azure Key Vault"]}
-          />
-          <TechCategory
-            label="Tools & Testing"
-            items={["Git", "JUnit", "Mockito", "ESLint", "OAuth"]}
-          />
-        </div>
-      </section>
-
-      {/* ─── Experience ─── */}
       <section id="experience" className="mb-20">
         <h2 className="font-serif text-2xl font-medium mb-8">Experience</h2>
         <div className="space-y-8">
           <ExperienceEntry
+            company="Cisco"
+            role="Software Engineer"
+            period="Oct 2026 – Present"
+            description="Full-stack contract engineering at enterprise scale. Building and maintaining systems across the stack."
+            highlights={[
+              "Created a team skill that ports Cypress tests to Playwright and recursively traverses pages to generate meaningful tests beyond the initial migration",
+              "Embedded API design consistency checks into the end-to-end delivery workflow, automating report compilation and surfacing suggested fixes for developers to review and action",
+            ]}
+          />
+          <ExperienceEntry
             company="JPlug.io"
             role="Software Engineer"
-            period="2023 – Present"
+            period="Sept 2023 – Oct 2026"
             description="Full-stack engineering for an EV charging startup. Building scalable payment systems, multi-tenant apps, and cloud infrastructure."
             highlights={[
               "Migrated Spring Boot services to Go, cutting infra costs by 80%",
@@ -75,7 +45,7 @@ export default function Home() {
           <ExperienceEntry
             company="QuikHitch"
             role="Lead Software Engineer"
-            period="2024 – Present"
+            period="Nov 2024 – Present"
             description="Technical strategy and architecture for a logistics platform. Rebuilt the web presence and deployment pipeline from scratch."
             highlights={[
               "Rebuilt company website with Next.js and CI/CD automation",
@@ -119,7 +89,7 @@ export default function Home() {
           />
           <ProjectCard
             title="AI Empirical Studies"
-            description="Machine learning models for text classification — deep learning, NLP, logistic regression."
+            description="Machine learning models for text classification - deep learning, NLP, logistic regression."
             stack={["Pandas", "NumPy", "Scikit-Learn", "spaCy", "Jupyter"]}
             links={[
               { label: "Deep Learning & NLP", href: "https://colab.research.google.com/drive/1tqQxcdF3sGtpYOmXxo-bW_VmOef0E_ew?usp=sharing" },
@@ -133,6 +103,37 @@ export default function Home() {
             links={[
               { label: "GitHub", href: "https://gitfront.io/r/Anisaftab/23dQEbYrYVkf/dbscan/" },
             ]}
+          />
+        </div>
+      </section>
+
+      {/* ─── Technologies ─── */}
+      <section id="technologies" className="mb-20">
+        <h2 className="font-serif text-2xl font-medium mb-8">Technologies</h2>
+        <div className="space-y-6">
+          <TechCategory
+            label="Backend & Distributed Systems"
+            items={["Go", "Java", "Spring Boot", "Gin", "Kafka", "REST APIs", "OCPP"]}
+          />
+          <TechCategory
+            label="Cloud & Infrastructure"
+            items={["Azure (ACR, AKS, AKV, AFD)", "AWS (EC2, Amplify, RDS)", "Docker", "Kubernetes"]}
+          />
+          <TechCategory
+            label="Full-Stack Product Development"
+            items={["TypeScript", "React", "Next.js", "Tailwind CSS", "HTML", "CSS"]}
+          />
+          <TechCategory
+            label="Databases & Data"
+            items={["PostgreSQL", "MySQL", "SQLite", "Redis", "Python", "Pandas", "NumPy", "Scikit-Learn"]}
+          />
+          <TechCategory
+            label="DevOps & Deployment"
+            items={["GitHub Actions", "Docker", "Kubernetes", "CI/CD Pipelines", "Azure Key Vault"]}
+          />
+          <TechCategory
+            label="Tools & Testing"
+            items={["Git", "JUnit", "Mockito", "ESLint", "OAuth"]}
           />
         </div>
       </section>
